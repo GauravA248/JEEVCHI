@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+@media (max-width: 768px) {
+
+  #sidebar {
+    position: fixed;
+    left: -260px;
+    width: 260px;
+    z-index: 2000;
+    transition: left 0.3s ease;
+  }
+
+  #sidebar.show {
+    left: 0;
+  }
+
+  #content {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+
+  nav .bx-menu {
+    display: block;
+    font-size: 24px;
+    cursor: pointer;
+  }
+}
+@media (max-width: 768px) {
+  .box-info {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  .box-info li {
+    padding: 14px;
+  }
+
+  .box-info h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 768px) {
+  .table-data {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 600px;
+  }
+}
+@media (max-width: 768px) {
+  canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .chart-box {
+    padding: 10px;
+  }
+}
+/* SMALL PHONES (<= 480px) */
+@media (max-width: 480px) {
+  nav form {
+    display: none;
+  }
+
+  nav .nav-link {
+    display: none;
+  }
+
+  nav .profile img {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .punch-btn {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .time-display h4 {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 768px) {
+  .content h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .btn-start {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content h1 {
+    font-size: 22px;
+  }
+}
