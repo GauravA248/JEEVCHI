@@ -8,8 +8,8 @@
 	<!-- Boxicons -->
 	<link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
 	<!-- My CSS -->
-	<link rel="stylesheet" href="css/theme.css">
-	<link rel="stylesheet" href="css/responsive.css">
+	<link rel="stylesheet" href="../../css/theme.css">
+	<link rel="stylesheet" href="../../css/responsive.css">
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 
@@ -24,26 +24,26 @@
 		</a>
 		<ul class="side-menu top">
 			<li class="active">
-				<a href="#" data-page="dashboard.html">
+				<a href="./dashboard.php" data-page="dashboard.php">
 					<i class='bx bxs-dashboard'></i>
 					<span class="text">Dashboard</span>
 				</a>
 			</li>
 			<li>
-				<a href="#" data-page="pages/admin-employee.html">
+				<a href="./admin-employee.php" data-page="./admin-employee.php">
 					<i class='bx bxs-group'></i>
 					<span class="text">Employee Management</span>
 				</a>
 			</li>
 			<li>
-				<a href="#" data-page="pages/admin-attendance.html">
+				<a href="./admin-attendance.php" data-page="./admin-attendance.php">
 					<!-- <i class='bx bxs-message-dots'></i> -->
 					<i class='bx bxs-calendar-check'></i>
 					<span class="text">Attendance & Punch Log</span>
 				</a>
 			</li>
 			<li>
-				<a href="#" data-page="pages/admin-Leave.html">
+				<a href="./admin-Leave.php" data-page="./admin-Leave.php">
 					<!-- <i class='bx bxs-message-dots'></i> -->
 					<i class='bx bxs-calendar-check'></i>
 					<span class="text">Leave Management</span>
@@ -56,7 +56,7 @@
 				</a>
 			</li> -->
 			<li>
-				<a href="#" data-page="pages/admin-payment.html">
+				<a href="./admin-payment.php" data-page="./admin-payment.php">
 					<i class='bx bxs-dollar-circle'></i>
 					<span class="text">Advance Salary Requests</span>
 				</a>
@@ -99,7 +99,7 @@
 
 			</a>
 			<a href="#" class="profile">
-				<img src="images/people.png">
+				<img src="../../images/people.png">
 			</a>
 
 			<h3>Leave Requests</h3>
@@ -217,7 +217,7 @@
 							<tbody>
 								<tr>
 									<td>
-										<img src="images/people.png">
+										<img src="../../images/people.png">
 										<p>John Doe</p>
 									</td>
 									<td>01-10-2021</td>
@@ -225,7 +225,7 @@
 								</tr>
 								<tr>
 									<td>
-										<img src="images/people.png">
+										<img src="../../images/people.png">
 										<p>John Doe</p>
 									</td>
 									<td>01-10-2021</td>
@@ -233,7 +233,7 @@
 								</tr>
 								<tr>
 									<td>
-										<img src="images/people.png">
+										<img src="../../images/people.png">
 										<p>John Doe</p>
 									</td>
 									<td>01-10-2021</td>
@@ -241,7 +241,7 @@
 								</tr>
 								<tr>
 									<td>
-										<img src="images/people.png">
+										<img src="../../images/people.png">
 										<p>John Doe</p>
 									</td>
 									<td>01-10-2021</td>
@@ -249,7 +249,7 @@
 								</tr>
 								<tr>
 									<td>
-										<img src="images/people.png">
+										<img src="../../images/people.png">
 										<p>John Doe</p>
 									</td>
 									<td>01-10-2021</td>
@@ -352,33 +352,32 @@
 	</section>
 	<!-- CONTENT -->
 	 <script>
-	(async () => {
-		// const res = await fetch("/jeevchi/backend/api/auth.php");
-		const res = await fetch("/jeevchi/backend/session_check.php");
-		const user = await res.json();
+	// (async () => {
+	// 	// const res = await fetch("/jeevchi/backend/api/auth.php");
+	// 	const res = await fetch("/jeevchi/backend/session_check.php");
+	// 	const user = await res.json();
 
-		if (user.status !== "ok") {
-			window.location.href = "login.html";
-			return;
-		}
+	// 	if (user.status !== "ok") {
+	// 		window.location.href = "login.html";
+	// 		return;
+	// 	}
 
-		if (location.pathname.includes("dashboard.html") && user.role !== "admin") {
-			window.location.href = "userDash.html";
-		}
+	// 	if (location.pathname.includes("dashboard.html") && user.role !== "admin") {
+	// 		window.location.href = "userDash.html";
+	// 	}
 
-		if (location.pathname.includes("userDash.html") && user.role !== "user") {
-			window.location.href = "dashboard.html";
-		}
-	})();
+	// 	if (location.pathname.includes("userDash.html") && user.role !== "user") {
+	// 		window.location.href = "dashboard.html";
+	// 	}
+	// })();
 	</script>
 
 
-	<script src="js/dashScript.js"></script>
+	<script src="../../js/dashScript.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-	<script src="js/logout.js"></script>
+	<script src="../../js/logout.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-	<script src="js/adminReports.js"></script>
-
+	<script src="../../js/adminReports.js"></script>
 
 </body>
 

@@ -8,9 +8,9 @@
     <!-- Boxicons -->
     <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
     <!-- My CSS -->
-     <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/userStyle.css">
+     <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/userStyle.css">
 </head>
 
 <body>
@@ -229,24 +229,24 @@
     </section>
     <!-- CONTENT -->
      <script>
-        (async () => {
-            // const res = await fetch("/jeevchi/backend/api/auth.php");
-            const res = await fetch("/jeevchi/backend/session_check.php");
-            const user = await res.json();
+        // (async () => {
+        //     // const res = await fetch("/jeevchi/backend/api/auth.php");
+        //     const res = await fetch("/jeevchi/backend/session_check.php");
+        //     const user = await res.json();
 
-            if (user.status !== "ok") {
-                window.location.href = "login.html";
-                return;
-            }
+        //     if (user.status !== "ok") {
+        //         window.location.href = "login.html";
+        //         return;
+        //     }
 
-            if (location.pathname.includes("dashboard.html") && user.role !== "admin") {
-                window.location.href = "userDash.html";
-            }
+        //     if (location.pathname.includes("dashboard.html") && user.role !== "admin") {
+        //         window.location.href = "userDash.html";
+        //     }
 
-            if (location.pathname.includes("userDash.html") && user.role !== "user") {
-                window.location.href = "dashboard.html";
-            }
-        })();
+        //     if (location.pathname.includes("userDash.html") && user.role !== "user") {
+        //         window.location.href = "dashboard.html";
+        //     }
+        // })();
     </script>
 
 

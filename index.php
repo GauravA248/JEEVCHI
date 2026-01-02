@@ -27,7 +27,7 @@
         <div class="content">
             <h1>Welcome To <br> JEEVCHI</h1>
             <button class="btn-start">
-                <a href="login.html" style="color: #fff;text-decoration: none;">Sign In</a>
+                <a href="pages/common/login.php" style="color: #fff;text-decoration: none;">Sign In</a>
             </button>
         </div>
     </div>

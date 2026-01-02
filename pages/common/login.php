@@ -7,8 +7,8 @@
     <title>JEEVCHI | Login</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/login.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="../../css/login.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 </head>
@@ -18,7 +18,7 @@
     <!-- Background Video -->
     <div class="video-container">
         <video autoplay muted loop playsinline preload="auto">
-            <source src="images/loginBG.mp4" type="video/mp4">
+            <source src="../../images/loginBG.mp4" type="video/mp4">
             Your browser does not support the HTML5 Video element.
         </video>
         <div class="overlay"></div>
@@ -28,7 +28,7 @@
     <div class="container vh-100 d-flex justify-content-center align-items-center">
         <div class="col-lg-4 col-md-6 col-sm-10">
             <div class="login-card text-center">
-                <img src="images/Man avatar.gif" alt="Avatar" class="avatar">
+                <img src="../../images/Man avatar.gif" alt="Avatar" class="avatar">
                 <form id="loginForm" onsubmit="event.preventDefault(); login();">
                     <div class="mb-4">
                         <input type="text" id="username" class="form-control" placeholder="Username" required>
@@ -47,7 +47,7 @@
         </div>
     </div>
 
-    <script src="js/auth.js"></script>
+    <script src="../../js/auth.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

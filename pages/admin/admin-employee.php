@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="../../css/pages.css">
 
 <h1 style="margin-top: 0px;padding-top: 0px;">
     <i class='bx bxs-group'></i>
@@ -79,7 +79,7 @@
                     <td>2022-05-14</td>
                     <td>
                         <a href="#employeeDetails">
-                            <img src="images/people.png"
+                            <img src="../../images/people.png"
                                 style="cursor: pointer;border-radius: 50%;width: 36px;height: 36px;object-fit: cover;">
                         </a>
                     </td>
@@ -91,7 +91,7 @@
                     <td>2021-11-03</td>
                     <td>
                         <a href="#employeeDetails">
-                            <img src="images/people.png"
+                            <img src="../../images/people.png"
                                 style="cursor: pointer;border-radius: 50%;width: 36px;height: 36px;object-fit: cover;">
                         </a>
                     </td>
@@ -103,7 +103,7 @@
                     <td>2023-02-20</td>
                     <td>
                         <a href="#employeeDetails">
-                            <img src="images/people.png"
+                            <img src="../../images/people.png"
                                 style="cursor: pointer;border-radius: 50%;width: 36px;height: 36px;object-fit: cover;">
                         </a>
                     </td>
@@ -115,7 +115,7 @@
                     <td>2020-09-10</td>
                     <td>
                         <a href="#employeeDetails">
-                            <img src="images/people.png"
+                            <img src="../../images/people.png"
                                 style="cursor: pointer;border-radius: 50%;width: 36px;height: 36px;object-fit: cover;">
                         </a>
                     </td>
@@ -127,7 +127,7 @@
                     <td>2024-01-08</td>
                     <td>
                         <a href="#employeeDetails">
-                            <img src="images/people.png"
+                            <img src="../../images/people.png"
                                 style="cursor: pointer;border-radius: 50%;width: 36px;height: 36px;object-fit: cover;">
                         </a>
                     </td>

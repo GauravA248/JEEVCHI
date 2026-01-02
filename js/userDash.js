@@ -1,113 +1,192 @@
-// (async () => {
-//     const res = await fetch("backend/session.php");
-//     const user = await res.json();
+// // (async () => {
+// //     const res = await fetch("backend/session.php");
+// //     const user = await res.json();
 
-//     if (user.status !== "ok") {
-//         window.location.href = "login.html";
-//         return;
-//     }
+// //     if (user.status !== "ok") {
+// //         window.location.href = "login.html";
+// //         return;
+// //     }
 
-//     // Role-based redirects
-//     if (window.location.pathname.includes("dashboard.html") && user.role !== "admin") {
-//         window.location.href = "userDash.html";
-//     }
+// //     // Role-based redirects
+// //     if (window.location.pathname.includes("dashboard.html") && user.role !== "admin") {
+// //         window.location.href = "userDash.html";
+// //     }
 
-//     if (window.location.pathname.includes("userDash.html") && user.role !== "user") {
-//         window.location.href = "dashboard.html";
-//     }
-//     if (res.status === "first_login") {
-//     window.location.href = "changePassword.html";
-//     return;
-//     }
+// //     if (window.location.pathname.includes("userDash.html") && user.role !== "user") {
+// //         window.location.href = "dashboard.html";
+// //     }
+// //     if (res.status === "first_login") {
+// //     window.location.href = "changePassword.html";
+// //     return;
+// //     }
     
-// })();
+// // })();
 
 
-// TOGGLE SIDEBAR
-const menuBar = document.querySelector('#content nav .bx.bx-menu');
-const sidebar = document.getElementById('sidebar');
+// // TOGGLE SIDEBAR
+// const menuBar = document.querySelector('#content nav .bx.bx-menu');
+// const sidebar = document.getElementById('sidebar');
 
-menuBar.addEventListener('click', function () {
-    sidebar.classList.toggle('hide');
-})
+// menuBar.addEventListener('click', function () {
+//     sidebar.classList.toggle('hide');
+// })
 
-const searchButton = document.querySelector('#content nav form .form-input button');
-const searchButtonIcon = document.querySelector('#content nav form .form-input button .bx');
-const searchForm = document.querySelector('#content nav form');
+// const searchButton = document.querySelector('#content nav form .form-input button');
+// const searchButtonIcon = document.querySelector('#content nav form .form-input button .bx');
+// const searchForm = document.querySelector('#content nav form');
 
-searchButton.addEventListener('click', function (e) {
-    if (window.innerWidth < 576) {
-        e.preventDefault();
-        searchForm.classList.toggle('show');
-        if (searchForm.classList.contains('show')) {
-            searchButtonIcon.classList.replace('bx-search', 'bx-x');
-        } else {
-            searchButtonIcon.classList.replace('bx-x', 'bx-search');
-        }
-    }
-})
+// searchButton.addEventListener('click', function (e) {
+//     if (window.innerWidth < 576) {
+//         e.preventDefault();
+//         searchForm.classList.toggle('show');
+//         if (searchForm.classList.contains('show')) {
+//             searchButtonIcon.classList.replace('bx-search', 'bx-x');
+//         } else {
+//             searchButtonIcon.classList.replace('bx-x', 'bx-search');
+//         }
+//     }
+// })
 
-if (window.innerWidth < 768) {
-    sidebar.classList.add('hide');
-} else if (window.innerWidth > 576) {
-    searchButtonIcon.classList.replace('bx-x', 'bx-search');
-    searchForm.classList.remove('show');
-}
+// if (window.innerWidth < 768) {
+//     sidebar.classList.add('hide');
+// } else if (window.innerWidth > 576) {
+//     searchButtonIcon.classList.replace('bx-x', 'bx-search');
+//     searchForm.classList.remove('show');
+// }
 
-window.addEventListener('resize', function () {
-    if (this.innerWidth > 576) {
-        searchButtonIcon.classList.replace('bx-x', 'bx-search');
-        searchForm.classList.remove('show');
-    }
-})
+// window.addEventListener('resize', function () {
+//     if (this.innerWidth > 576) {
+//         searchButtonIcon.classList.replace('bx-x', 'bx-search');
+//         searchForm.classList.remove('show');
+//     }
+// })
 
-const switchMode = document.getElementById('switch-mode');
-
-switchMode.addEventListener('change', function () {
-    if (this.checked) {
-        document.body.classList.add('dark');
-    } else {
-        document.body.classList.remove('dark');
-    }
-})
-
-// const body = document.body;
 // const switchMode = document.getElementById('switch-mode');
 
-// // 1️⃣ Start in dark mode by default
-// body.classList.add('dark');
-// switchMode.checked = true;
-
-// // 2️⃣ Toggle between dark and light
-// switchMode.addEventListener('change', () => {
-//     if (switchMode.checked) {
-//         body.classList.add('dark');   // Dark mode ON
+// switchMode.addEventListener('change', function () {
+//     if (this.checked) {
+//         document.body.classList.add('dark');
 //     } else {
-//         body.classList.remove('dark'); // Light mode ON
+//         document.body.classList.remove('dark');
 //     }
-// });
+// })
 
-// Date MENU
-// function showDateMenu(x, y, dateText) {
+// // const body = document.body;
+// // const switchMode = document.getElementById('switch-mode');
+
+// // // 1️⃣ Start in dark mode by default
+// // body.classList.add('dark');
+// // switchMode.checked = true;
+
+// // // 2️⃣ Toggle between dark and light
+// // switchMode.addEventListener('change', () => {
+// //     if (switchMode.checked) {
+// //         body.classList.add('dark');   // Dark mode ON
+// //     } else {
+// //         body.classList.remove('dark'); // Light mode ON
+// //     }
+// // });
+
+// // Date MENU
+// // function showDateMenu(x, y, dateText) {
+// //     document.querySelectorAll(".date-menu").forEach(m => m.remove());
+
+// //     const menu = document.createElement("div");
+// //     menu.classList.add("date-menu");
+
+// //     menu.style.left = `${x}px`;
+// //     menu.style.top = `${y}px`;
+
+// //     menu.innerHTML = `
+// //     <ul>
+// //       <li><i class='bx bxs-plane-alt'></i> Apply Leave</li>
+// //       <li><i class='bx bxs-log-in-circle'></i> Punch In / Out</li>
+// //       <li><i class='bx bxs-briefcase-alt-2'></i> Work Location</li>
+// //       <li><i class='bx bxs-x-circle'></i> Cancel</li>
+// //     </ul>
+// //   `;
+
+// //     document.body.appendChild(menu);
+// //     console.log("✅ Date menu appended and styled:", dateText);
+
+// //     // Close when clicking outside
+// //     setTimeout(() => {
+// //         document.addEventListener("click", (e) => {
+// //             if (!menu.contains(e.target)) menu.remove();
+// //         }, { once: true });
+// //     }, 10);
+// // }
+
+// function showDateMenu(x, y, dateText, isFutureWeek = false) {
+//     // Remove any existing menus
 //     document.querySelectorAll(".date-menu").forEach(m => m.remove());
 
+//     // Create menu
 //     const menu = document.createElement("div");
 //     menu.classList.add("date-menu");
-
 //     menu.style.left = `${x}px`;
 //     menu.style.top = `${y}px`;
 
+//     // If future week → hide Punch In/Out
+//     const punchOptionHTML = isFutureWeek
+//         ? "" // no punch option for future week
+//         : `<li class="punch-option"><i class='bx bxs-log-in-circle'></i> Punch In / Out</li>`;
+
 //     menu.innerHTML = `
-//     <ul>
-//       <li><i class='bx bxs-plane-alt'></i> Apply Leave</li>
-//       <li><i class='bx bxs-log-in-circle'></i> Punch In / Out</li>
-//       <li><i class='bx bxs-briefcase-alt-2'></i> Work Location</li>
-//       <li><i class='bx bxs-x-circle'></i> Cancel</li>
-//     </ul>
-//   `;
+//         <ul>
+//             <li class="apply-leave" data-page="pages/leaves.html">
+//                 <i class='bx bxs-plane-alt'></i> Apply Leave
+//             </li>
+//             ${punchOptionHTML}
+//             <li class="work-location"><i class='bx bxs-briefcase-alt-2'></i> Work Location</li>
+//             <li class="cancel-option"><i class='bx bxs-x-circle'></i> Cancel</li>
+//         </ul>
+//     `;
 
 //     document.body.appendChild(menu);
-//     console.log("✅ Date menu appended and styled:", dateText);
+
+//     console.log("✅ Date menu opened for:", dateText, "| Future week:", isFutureWeek);
+
+//     // Apply Leave → SPA load
+//     const applyBtn = menu.querySelector(".apply-leave");
+//     if (applyBtn) {
+//         applyBtn.addEventListener("click", (e) => {
+//             const page = e.currentTarget.getAttribute("data-page");
+//             const pageContent = document.getElementById("pageContent");
+//             const dashboardContent = document.getElementById("dashboardContent");
+
+//             if (!pageContent || !dashboardContent) {
+//                 console.error("Required containers not found!");
+//                 return;
+//             }
+
+//             dashboardContent.style.display = "none";
+//             pageContent.style.display = "block";
+//             pageContent.innerHTML = `<p style="text-align:center;padding:30px;">Loading...</p>`;
+
+//             fetch(page)
+//                 .then(res => res.text())
+//                 .then(html => pageContent.innerHTML = html)
+                
+//                 .catch(() => pageContent.innerHTML = `<p style="color:red;text-align:center;">Failed to load ${page}</p>`);
+
+//             menu.remove();
+//         });
+//     }
+
+//     // Punch In / Out → only if visible
+//     const punchBtn = menu.querySelector(".punch-option");
+//     if (punchBtn) {
+//         punchBtn.addEventListener("click", () => {
+//             alert(`Punch In/Out for ${dateText}`);
+//             menu.remove();
+//         });
+//     }
+
+//     // Cancel option
+//     menu.querySelector(".cancel-option").addEventListener("click", () => {
+//         menu.remove();
+//     });
 
 //     // Close when clicking outside
 //     setTimeout(() => {
@@ -117,467 +196,388 @@ switchMode.addEventListener('change', function () {
 //     }, 10);
 // }
 
-function showDateMenu(x, y, dateText, isFutureWeek = false) {
-    // Remove any existing menus
-    document.querySelectorAll(".date-menu").forEach(m => m.remove());
 
-    // Create menu
-    const menu = document.createElement("div");
-    menu.classList.add("date-menu");
-    menu.style.left = `${x}px`;
-    menu.style.top = `${y}px`;
+// // calendr
+// document.addEventListener("DOMContentLoaded", () => {
+//     const calendar = document.getElementById("calendar");
 
-    // If future week → hide Punch In/Out
-    const punchOptionHTML = isFutureWeek
-        ? "" // no punch option for future week
-        : `<li class="punch-option"><i class='bx bxs-log-in-circle'></i> Punch In / Out</li>`;
+//     function generateCalendar(year, month) {
+//         calendar.innerHTML = "";
 
-    menu.innerHTML = `
-        <ul>
-            <li class="apply-leave" data-page="pages/leaves.html">
-                <i class='bx bxs-plane-alt'></i> Apply Leave
-            </li>
-            ${punchOptionHTML}
-            <li class="work-location"><i class='bx bxs-briefcase-alt-2'></i> Work Location</li>
-            <li class="cancel-option"><i class='bx bxs-x-circle'></i> Cancel</li>
-        </ul>
-    `;
+//         const header = document.createElement("div");
+//         header.classList.add("calendar-header");
 
-    document.body.appendChild(menu);
+//         const monthNames = [
+//             "January", "February", "March", "April", "May", "June",
+//             "July", "August", "September", "October", "November", "December"
+//         ];
 
-    console.log("✅ Date menu opened for:", dateText, "| Future week:", isFutureWeek);
+//         const title = document.createElement("h3");
+//         title.textContent = `${monthNames[month]} ${year}`;
 
-    // Apply Leave → SPA load
-    const applyBtn = menu.querySelector(".apply-leave");
-    if (applyBtn) {
-        applyBtn.addEventListener("click", (e) => {
-            const page = e.currentTarget.getAttribute("data-page");
-            const pageContent = document.getElementById("pageContent");
-            const dashboardContent = document.getElementById("dashboardContent");
+//         const prevBtn = document.createElement("button");
+//         prevBtn.textContent = "◀";
+//         const nextBtn = document.createElement("button");
+//         nextBtn.textContent = "▶";
 
-            if (!pageContent || !dashboardContent) {
-                console.error("Required containers not found!");
-                return;
-            }
+//         header.append(prevBtn, title, nextBtn);
+//         calendar.append(header);
 
-            dashboardContent.style.display = "none";
-            pageContent.style.display = "block";
-            pageContent.innerHTML = `<p style="text-align:center;padding:30px;">Loading...</p>`;
+//         const daysGrid = document.createElement("div");
+//         daysGrid.classList.add("calendar");
 
-            fetch(page)
-                .then(res => res.text())
-                .then(html => pageContent.innerHTML = html)
-                
-                .catch(() => pageContent.innerHTML = `<p style="color:red;text-align:center;">Failed to load ${page}</p>`);
+//         const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+//         daysOfWeek.forEach(day => {
+//             const el = document.createElement("div");
+//             el.textContent = day;
+//             el.style.fontWeight = "bold";
+//             daysGrid.append(el);
+//         });
 
-            menu.remove();
-        });
-    }
+//         const firstDay = new Date(year, month, 1);
+//         const lastDay = new Date(year, month + 1, 0);
+//         const startDay = firstDay.getDay();
+//         const totalDays = lastDay.getDate();
 
-    // Punch In / Out → only if visible
-    const punchBtn = menu.querySelector(".punch-option");
-    if (punchBtn) {
-        punchBtn.addEventListener("click", () => {
-            alert(`Punch In/Out for ${dateText}`);
-            menu.remove();
-        });
-    }
+//         // Empty cells before the start day
+//         for (let i = 0; i < startDay; i++) {
+//             const empty = document.createElement("div");
+//             daysGrid.append(empty);
+//         }
 
-    // Cancel option
-    menu.querySelector(".cancel-option").addEventListener("click", () => {
-        menu.remove();
-    });
+//         const today = new Date();
+//         const todayDate = today.getDate();
+//         const todayMonth = today.getMonth();
+//         const todayYear = today.getFullYear();
 
-    // Close when clicking outside
-    setTimeout(() => {
-        document.addEventListener("click", (e) => {
-            if (!menu.contains(e.target)) menu.remove();
-        }, { once: true });
-    }, 10);
-}
+//         // Limit: today + 7 days
+//         const limitDate = new Date(today);
+//         limitDate.setDate(today.getDate() + 7);
 
+//         for (let d = 1; d <= totalDays; d++) {
+//             const el = document.createElement("div");
+//             el.classList.add("calendar-day");
+//             el.textContent = d;
 
-// calendr
-document.addEventListener("DOMContentLoaded", () => {
-    const calendar = document.getElementById("calendar");
+//             const thisDate = new Date(year, month, d);
 
-    function generateCalendar(year, month) {
-        calendar.innerHTML = "";
+//             // Highlight current date
+//             if (d === todayDate && month === todayMonth && year === todayYear) {
+//                 el.classList.add("today");
 
-        const header = document.createElement("div");
-        header.classList.add("calendar-header");
+//                 const dot = document.createElement("span");
+//                 dot.classList.add("dot");
+//                 dot.style.backgroundColor = "green"; // Always present on current date
+//                 el.appendChild(dot);
+//             }
 
-        const monthNames = [
-            "January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", "December"
-        ];
+//             // Past dates (with random dots)
+//             else if (thisDate < today) {
+//                 const dot = document.createElement("span");
+//                 dot.classList.add("dot");
 
-        const title = document.createElement("h3");
-        title.textContent = `${monthNames[month]} ${year}`;
+//                 const rand = Math.floor(Math.random() * 3);
+//                 if (rand === 0) dot.style.backgroundColor = "green"; // Present
+//                 else if (rand === 1) dot.style.backgroundColor = "red"; // Absent
+//                 else dot.style.backgroundColor = "yellow"; // Holiday/Leave
 
-        const prevBtn = document.createElement("button");
-        prevBtn.textContent = "◀";
-        const nextBtn = document.createElement("button");
-        nextBtn.textContent = "▶";
+//                 el.appendChild(dot);
+//             }
 
-        header.append(prevBtn, title, nextBtn);
-        calendar.append(header);
+//             // Future 7 days (visible, no dots, menu allowed but limited)
+//             else if (thisDate > today && thisDate <= limitDate) {
+//                 el.classList.add("next-week");
+//                 el.dataset.future = "true"; // mark this date as future
+//                 // DO NOT disable pointer events — we want the menu to open!
+//             }
 
-        const daysGrid = document.createElement("div");
-        daysGrid.classList.add("calendar");
+//             // After 7 days (disabled)
+//             else if (thisDate > limitDate) {
+//                 el.classList.add("disabled");
+//                 el.style.opacity = "0.4";
+//                 el.style.pointerEvents = "none";
+//             }
 
-        const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-        daysOfWeek.forEach(day => {
-            const el = document.createElement("div");
-            el.textContent = day;
-            el.style.fontWeight = "bold";
-            daysGrid.append(el);
-        });
+//             daysGrid.append(el);
+//             el.addEventListener("click", (e) => {
+//                 const rect = e.target.getBoundingClientRect();
+//                 const x = rect.left + window.scrollX + rect.width / 2;
+//                 const y = rect.top + window.scrollY + rect.height + 8;
+//                 const dateText = `${d} ${monthNames[month]} ${year}`;
 
-        const firstDay = new Date(year, month, 1);
-        const lastDay = new Date(year, month + 1, 0);
-        const startDay = firstDay.getDay();
-        const totalDays = lastDay.getDate();
+//                 const isFutureWeek = thisDate > today && thisDate <= limitDate;
 
-        // Empty cells before the start day
-        for (let i = 0; i < startDay; i++) {
-            const empty = document.createElement("div");
-            daysGrid.append(empty);
-        }
+//                 showDateMenu(x, y, dateText, isFutureWeek);
+//             });
+//         }
 
-        const today = new Date();
-        const todayDate = today.getDate();
-        const todayMonth = today.getMonth();
-        const todayYear = today.getFullYear();
+//         calendar.append(daysGrid);
 
-        // Limit: today + 7 days
-        const limitDate = new Date(today);
-        limitDate.setDate(today.getDate() + 7);
+//         // Month navigation
+//         prevBtn.addEventListener("click", () => {
+//             const newMonth = month === 0 ? 11 : month - 1;
+//             const newYear = month === 0 ? year - 1 : year;
+//             generateCalendar(newYear, newMonth);
+//         });
 
-        for (let d = 1; d <= totalDays; d++) {
-            const el = document.createElement("div");
-            el.classList.add("calendar-day");
-            el.textContent = d;
+//         nextBtn.addEventListener("click", () => {
+//             const newMonth = month === 11 ? 0 : month + 1;
+//             const newYear = month === 11 ? year + 1 : year;
+//             generateCalendar(newYear, newMonth);
+//         });
+//     }
 
-            const thisDate = new Date(year, month, d);
+//     const now = new Date();
+//     generateCalendar(now.getFullYear(), now.getMonth());
 
-            // Highlight current date
-            if (d === todayDate && month === todayMonth && year === todayYear) {
-                el.classList.add("today");
+// });
 
-                const dot = document.createElement("span");
-                dot.classList.add("dot");
-                dot.style.backgroundColor = "green"; // Always present on current date
-                el.appendChild(dot);
-            }
+// document.addEventListener("DOMContentLoaded", () => {
+//     // === CONFIGURATION ===
+//     const isTesting = true; // 🧪 change to false for real mode
+//     const timeScale = isTesting ? 1000 * 10 : 1000 * 60 * 60; // 1 hour = 10 sec (testing)
+//     const requiredHours = 12;
+//     const punchOutDelay = requiredHours * timeScale;
 
-            // Past dates (with random dots)
-            else if (thisDate < today) {
-                const dot = document.createElement("span");
-                dot.classList.add("dot");
+//     // === ELEMENTS ===
+//     const punchInBtn = document.getElementById("punchInBtn");
+//     const punchOutBtn = document.getElementById("punchOutBtn");
+//     const punchInTimeEl = document.getElementById("punchInTime");
+//     const punchOutTimeEl = document.getElementById("punchOutTime");
+//     const locationInfoEl = document.getElementById("locationInfo");
 
-                const rand = Math.floor(Math.random() * 3);
-                if (rand === 0) dot.style.backgroundColor = "green"; // Present
-                else if (rand === 1) dot.style.backgroundColor = "red"; // Absent
-                else dot.style.backgroundColor = "yellow"; // Holiday/Leave
+//     let punchInTime = null;
 
-                el.appendChild(dot);
-            }
+//     // === MODAL FUNCTION ===
+//     function showModal(message, onConfirm) {
+//         document.querySelectorAll(".modal-overlay").forEach((m) => m.remove());
 
-            // Future 7 days (visible, no dots, menu allowed but limited)
-            else if (thisDate > today && thisDate <= limitDate) {
-                el.classList.add("next-week");
-                el.dataset.future = "true"; // mark this date as future
-                // DO NOT disable pointer events — we want the menu to open!
-            }
+//         const overlay = document.createElement("div");
+//         overlay.className = "modal-overlay";
+//         overlay.innerHTML = `
+//       <div class="modal">
+//         <p>${message}</p>
+//         <div class="modal-buttons">
+//           <button id="confirmYes"><i class='bx bx-check-circle'></i> Yes</button>
+//           <button id="confirmNo"><i class='bx bx-x-circle'></i> No</button>
+//         </div>
+//       </div>
+//     `;
+//         document.body.appendChild(overlay);
 
-            // After 7 days (disabled)
-            else if (thisDate > limitDate) {
-                el.classList.add("disabled");
-                el.style.opacity = "0.4";
-                el.style.pointerEvents = "none";
-            }
+//         overlay.querySelector("#confirmYes").onclick = () => {
+//             onConfirm(true);
+//             overlay.remove();
+//         };
+//         overlay.querySelector("#confirmNo").onclick = () => overlay.remove();
+//     }
 
-            daysGrid.append(el);
-            el.addEventListener("click", (e) => {
-                const rect = e.target.getBoundingClientRect();
-                const x = rect.left + window.scrollX + rect.width / 2;
-                const y = rect.top + window.scrollY + rect.height + 8;
-                const dateText = `${d} ${monthNames[month]} ${year}`;
+//     // === REAL LOCATION FUNCTION ===
+//     function getLocation(callback) {
+//         if (!navigator.geolocation) {
+//             alert("Geolocation is not supported by your browser.");
+//             callback("Location unavailable");
+//             return;
+//         }
 
-                const isFutureWeek = thisDate > today && thisDate <= limitDate;
+//         navigator.geolocation.getCurrentPosition(
+//             async (position) => {
+//                 const { latitude, longitude } = position.coords;
 
-                showDateMenu(x, y, dateText, isFutureWeek);
-            });
-        }
+//                 try {
+//                     // Use reverse geocoding API to get readable address
+//                     const response = await fetch(
+//                         `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
+//                     );
+//                     const data = await response.json();
+//                     const address = data.display_name || `Lat: ${latitude}, Lon: ${longitude}`;
+//                     callback(address);
+//                 } catch (error) {
+//                     console.error("Location lookup failed:", error);
+//                     callback(`Lat: ${latitude}, Lon: ${longitude}`);
+//                 }
+//             },
+//             (error) => {
+//                 console.warn("Geolocation error:", error.message);
+//                 callback("Location access denied or unavailable");
+//             }
+//         );
+//     }
 
-        calendar.append(daysGrid);
-
-        // Month navigation
-        prevBtn.addEventListener("click", () => {
-            const newMonth = month === 0 ? 11 : month - 1;
-            const newYear = month === 0 ? year - 1 : year;
-            generateCalendar(newYear, newMonth);
-        });
-
-        nextBtn.addEventListener("click", () => {
-            const newMonth = month === 11 ? 0 : month + 1;
-            const newYear = month === 11 ? year + 1 : year;
-            generateCalendar(newYear, newMonth);
-        });
-    }
-
-    const now = new Date();
-    generateCalendar(now.getFullYear(), now.getMonth());
-
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-    // === CONFIGURATION ===
-    const isTesting = true; // 🧪 change to false for real mode
-    const timeScale = isTesting ? 1000 * 10 : 1000 * 60 * 60; // 1 hour = 10 sec (testing)
-    const requiredHours = 12;
-    const punchOutDelay = requiredHours * timeScale;
-
-    // === ELEMENTS ===
-    const punchInBtn = document.getElementById("punchInBtn");
-    const punchOutBtn = document.getElementById("punchOutBtn");
-    const punchInTimeEl = document.getElementById("punchInTime");
-    const punchOutTimeEl = document.getElementById("punchOutTime");
-    const locationInfoEl = document.getElementById("locationInfo");
-
-    let punchInTime = null;
-
-    // === MODAL FUNCTION ===
-    function showModal(message, onConfirm) {
-        document.querySelectorAll(".modal-overlay").forEach((m) => m.remove());
-
-        const overlay = document.createElement("div");
-        overlay.className = "modal-overlay";
-        overlay.innerHTML = `
-      <div class="modal">
-        <p>${message}</p>
-        <div class="modal-buttons">
-          <button id="confirmYes"><i class='bx bx-check-circle'></i> Yes</button>
-          <button id="confirmNo"><i class='bx bx-x-circle'></i> No</button>
-        </div>
-      </div>
-    `;
-        document.body.appendChild(overlay);
-
-        overlay.querySelector("#confirmYes").onclick = () => {
-            onConfirm(true);
-            overlay.remove();
-        };
-        overlay.querySelector("#confirmNo").onclick = () => overlay.remove();
-    }
-
-    // === REAL LOCATION FUNCTION ===
-    function getLocation(callback) {
-        if (!navigator.geolocation) {
-            alert("Geolocation is not supported by your browser.");
-            callback("Location unavailable");
-            return;
-        }
-
-        navigator.geolocation.getCurrentPosition(
-            async (position) => {
-                const { latitude, longitude } = position.coords;
-
-                try {
-                    // Use reverse geocoding API to get readable address
-                    const response = await fetch(
-                        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
-                    );
-                    const data = await response.json();
-                    const address = data.display_name || `Lat: ${latitude}, Lon: ${longitude}`;
-                    callback(address);
-                } catch (error) {
-                    console.error("Location lookup failed:", error);
-                    callback(`Lat: ${latitude}, Lon: ${longitude}`);
-                }
-            },
-            (error) => {
-                console.warn("Geolocation error:", error.message);
-                callback("Location access denied or unavailable");
-            }
-        );
-    }
-
-    // === PUNCH IN ===
-    punchInBtn.addEventListener("click", () => {
-        getLocation((address) => {
-            showModal(
-                `Your current location:<br><small>${address}</small><br><br>Confirm punch in?`,
-                (confirm) => {
+//     // === PUNCH IN ===
+//     punchInBtn.addEventListener("click", () => {
+//         getLocation((address) => {
+//             showModal(
+//                 `Your current location:<br><small>${address}</small><br><br>Confirm punch in?`,
+//                 (confirm) => {
                     
-                    if (confirm) {
-                        punchInTime = new Date();
-                        const formattedTime = punchInTime.toLocaleTimeString();
-                        punchInTimeEl.textContent = `Punch In Time: ${formattedTime}`;
-                        locationInfoEl.innerHTML = `<strong>In Location:</strong><br>${address}`;
-                        punchInBtn.disabled = true;
-                        punchOutBtn.disabled = true;
-                         // ⭐ BACKEND CALL — saves Punch In to database ⭐
-                    fetch("backend/api/attendance.php", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ location: address }),
-                        credentials: "same-origin"
-                    })
-                    .then(() => {
-                        Swal.fire("Punched In", "Recorded in system.", "success");
-                    });
+//                     if (confirm) {
+//                         punchInTime = new Date();
+//                         const formattedTime = punchInTime.toLocaleTimeString();
+//                         punchInTimeEl.textContent = `Punch In Time: ${formattedTime}`;
+//                         locationInfoEl.innerHTML = `<strong>In Location:</strong><br>${address}`;
+//                         punchInBtn.disabled = true;
+//                         punchOutBtn.disabled = true;
+//                          // ⭐ BACKEND CALL — saves Punch In to database ⭐
+//                     fetch("backend/api/attendance.php", {
+//                         method: "POST",
+//                         headers: { "Content-Type": "application/json" },
+//                         body: JSON.stringify({ location: address }),
+//                         credentials: "same-origin"
+//                     })
+//                     .then(() => {
+//                         Swal.fire("Punched In", "Recorded in system.", "success");
+//                     });
 
 
-                        // Enable punch out after scaled time
-                        setTimeout(() => {
-                            punchOutBtn.disabled = false;
-                            console.log("✅ Punch-out enabled after test duration");
-                        }, punchOutDelay);
-                    }
-                }
-            );
-        });
-    });
+//                         // Enable punch out after scaled time
+//                         setTimeout(() => {
+//                             punchOutBtn.disabled = false;
+//                             console.log("✅ Punch-out enabled after test duration");
+//                         }, punchOutDelay);
+//                     }
+//                 }
+//             );
+//         });
+//     });
 
-    // === PUNCH OUT ===
-    punchOutBtn.addEventListener("click", () => {
-        if (!punchInTime) {
-            alert("Please punch in first!");
-            return;
-        }
+//     // === PUNCH OUT ===
+//     punchOutBtn.addEventListener("click", () => {
+//         if (!punchInTime) {
+//             alert("Please punch in first!");
+//             return;
+//         }
 
-        const now = new Date();
-        const hoursWorked = (now - punchInTime) / timeScale; // scaled
+//         const now = new Date();
+//         const hoursWorked = (now - punchInTime) / timeScale; // scaled
 
-        if (hoursWorked < requiredHours) {
-            alert(
-                `You can punch out only after ${requiredHours} hours.\nRemaining: ${(requiredHours - hoursWorked).toFixed(
-                    1
-                )} hrs`
-            );
-            return;
-        }
+//         if (hoursWorked < requiredHours) {
+//             alert(
+//                 `You can punch out only after ${requiredHours} hours.\nRemaining: ${(requiredHours - hoursWorked).toFixed(
+//                     1
+//                 )} hrs`
+//             );
+//             return;
+//         }
 
-        getLocation((address) => {
-            showModal(
-                `Your current location:<br><small>${address}</small><br><br>Confirm punch out?`,
-                (confirm) => {
-                    if (confirm) {
-                        const formattedTime = now.toLocaleTimeString();
-                        punchOutTimeEl.textContent = `Punch Out Time: ${formattedTime}`;
-                        locationInfoEl.innerHTML += `<br><strong>Out Location:</strong><br>${address}`;
-                        punchOutBtn.disabled = true;
-                        fetch("backend/api/attendance.php", {
-                        method: "PUT",
-                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                             body: "location=" + encodeURIComponent(address),
-                             credentials: "same-origin"
-                    }   );
-Swal.fire("Punched Out", "Hours updated.", "success");
+//         getLocation((address) => {
+//             showModal(
+//                 `Your current location:<br><small>${address}</small><br><br>Confirm punch out?`,
+//                 (confirm) => {
+//                     if (confirm) {
+//                         const formattedTime = now.toLocaleTimeString();
+//                         punchOutTimeEl.textContent = `Punch Out Time: ${formattedTime}`;
+//                         locationInfoEl.innerHTML += `<br><strong>Out Location:</strong><br>${address}`;
+//                         punchOutBtn.disabled = true;
+//                         fetch("backend/api/attendance.php", {
+//                         method: "PUT",
+//                         headers: { "Content-Type": "application/x-www-form-urlencoded" },
+//                              body: "location=" + encodeURIComponent(address),
+//                              credentials: "same-origin"
+//                     }   );
+// Swal.fire("Punched Out", "Hours updated.", "success");
 
-                    }
-                }
-            );
-        });
-    });
-});
+//                     }
+//                 }
+//             );
+//         });
+//     });
+// });
 
-// datetime.js
+// // datetime.js
 
-function updateDateTime() {
-    const now = new Date();
+// function updateDateTime() {
+//     const now = new Date();
 
-    // Format time (HH:MM:SS)
-    const time = now.toLocaleTimeString();
+//     // Format time (HH:MM:SS)
+//     const time = now.toLocaleTimeString();
 
-    // Format date (Tuesday, 4 November 2025)
-    const date = now.toLocaleDateString("en-IN", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-    });
+//     // Format date (Tuesday, 4 November 2025)
+//     const date = now.toLocaleDateString("en-IN", {
+//         weekday: "long",
+//         day: "numeric",
+//         month: "long",
+//         year: "numeric",
+//     });
 
-    document.getElementById("currentTime").textContent = time;
-    document.getElementById("currentDate").textContent = date;
-}
+//     document.getElementById("currentTime").textContent = time;
+//     document.getElementById("currentDate").textContent = date;
+// }
 
-document.addEventListener("DOMContentLoaded", () => {
-    updateDateTime();
-    setInterval(updateDateTime, 1000);
-});
-async function submitLeave() {
-    const start = document.getElementById("leaveStart").value;
-    const end = document.getElementById("leaveEnd").value;
-    const reason = document.getElementById("leaveReason").value;
+// document.addEventListener("DOMContentLoaded", () => {
+//     updateDateTime();
+//     setInterval(updateDateTime, 1000);
+// });
+// async function submitLeave() {
+//     const start = document.getElementById("leaveStart").value;
+//     const end = document.getElementById("leaveEnd").value;
+//     const reason = document.getElementById("leaveReason").value;
 
-    const res = await fetch("/jeevchi/backend/api/leaves.php", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ start_date: start, end_date: end, reason }),
-        credentials: "same-origin"
-    });
+//     const res = await fetch("/jeevchi/backend/api/leaves.php", {
+//         method: "POST",
+//         headers: {"Content-Type": "application/json"},
+//         body: JSON.stringify({ start_date: start, end_date: end, reason }),
+//         credentials: "same-origin"
+//     });
 
-    Swal.fire("Leave Submitted", "Your request is pending approval.", "success");
-}
-async function loadMyAttendance() {
-    const res = await fetch("/jeevchi/backend/api/attendance.php", {
-        credentials: "same-origin"
-    });
-    const data = await res.json();
+//     Swal.fire("Leave Submitted", "Your request is pending approval.", "success");
+// }
+// async function loadMyAttendance() {
+//     const res = await fetch("/jeevchi/backend/api/attendance.php", {
+//         credentials: "same-origin"
+//     });
+//     const data = await res.json();
 
-    const table = document.getElementById("myAttendanceBody");
-    table.innerHTML = "";
+//     const table = document.getElementById("myAttendanceBody");
+//     table.innerHTML = "";
 
-    data.forEach(a => {
-        table.innerHTML += `
-            <tr>
-                <td>${a.punch_in}</td>
-                <td>${a.punch_out || "-"}</td>
-                <td>${a.hours_worked || "-"}</td>
-            </tr>
-        `;
-    });
-}
+//     data.forEach(a => {
+//         table.innerHTML += `
+//             <tr>
+//                 <td>${a.punch_in}</td>
+//                 <td>${a.punch_out || "-"}</td>
+//                 <td>${a.hours_worked || "-"}</td>
+//             </tr>
+//         `;
+//     });
+// }
 
-async function loadMyLeaves() {
-    const res = await fetch("/jeevchi/backend/api/leaves.php", {
-        credentials: "same-origin"
-    });
-    const data = await res.json();
+// async function loadMyLeaves() {
+//     const res = await fetch("/jeevchi/backend/api/leaves.php", {
+//         credentials: "same-origin"
+//     });
+//     const data = await res.json();
 
-    const table = document.getElementById("myLeaveBody");
-    table.innerHTML = "";
+//     const table = document.getElementById("myLeaveBody");
+//     table.innerHTML = "";
 
-    data.forEach(l => {
-        table.innerHTML += `
-            <tr>
-                <td>${l.start_date}</td>
-                <td>${l.end_date}</td>
-                <td>${l.status}</td>
-            </tr>
-        `;
-    });
-}
+//     data.forEach(l => {
+//         table.innerHTML += `
+//             <tr>
+//                 <td>${l.start_date}</td>
+//                 <td>${l.end_date}</td>
+//                 <td>${l.status}</td>
+//             </tr>
+//         `;
+//     });
+// }
 
-async function loadMyPayments() {
-    const res = await fetch("backend/api/payments.php", {
-        credentials: "same-origin"
-    });
-    const data = await res.json();
+// async function loadMyPayments() {
+//     const res = await fetch("backend/api/payments.php", {
+//         credentials: "same-origin"
+//     });
+//     const data = await res.json();
 
-    const table = document.getElementById("myPaymentBody");
-    table.innerHTML = "";
+//     const table = document.getElementById("myPaymentBody");
+//     table.innerHTML = "";
 
-    data.forEach(p => {
-        table.innerHTML += `
-            <tr>
-                <td>${p.type}</td>
-                <td>${p.amount}</td>
-                <td>${p.status}</td>
-            </tr>
-        `;
-    });
-}
+//     data.forEach(p => {
+//         table.innerHTML += `
+//             <tr>
+//                 <td>${p.type}</td>
+//                 <td>${p.amount}</td>
+//                 <td>${p.status}</td>
+//             </tr>
+//         `;
+//     });
+// }

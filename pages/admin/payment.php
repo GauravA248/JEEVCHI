@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="../../css/pages.css">
 <h1 class="d-flex justify-content-center my-0 py-0"><i class='bx bxs-dollar-circle'></i>Payment Application</h1>
 <style>
     /* Hide all conditional fields by default */

@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="../../css/pages.css">
 
 <h1>
     <i class='bx bxs-calendar-check'></i>Attendace Report

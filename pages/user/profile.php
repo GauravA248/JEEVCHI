@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="../../css/pages.css">
 
 <h1 style="margin-top: 0px;padding-top: 0px;"><i class='bx bxs-group'></i>Profile Details</h1>
 
